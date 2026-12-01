@@ -1,0 +1,43 @@
+[project]
+name = "fastapi-template"
+version = "1.0.0"
+description = "Production-ready FastAPI project template: settings, SQLAlchemy 2, Alembic, JWT auth, tests and Docker."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "pydantic[email]>=2.12",
+    "pydantic-settings>=2.11",
+    "sqlalchemy>=2.0.40",
+    "alembic>=1.16",
+    "psycopg[binary]>=3.2",
+    "pyjwt>=2.10",
+    "pwdlib[argon2]>=0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.28",
+    "ruff>=0.12",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "BLE", "SIM"]
+ignore = ["S101", "B008"]  # asserts in tests; FastAPI's Depends() in defaults
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["alembic"]  # the local alembic/ folder is not a package
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S107"]

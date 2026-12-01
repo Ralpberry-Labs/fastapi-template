@@ -1,0 +1,5 @@
+{
+  "description": "FastAPI template for production: clean project structure, pydantic-settings, SQLAlchemy 2 + Alembic migrations, JWT auth with Argon2, per-user authorization, health checks, JSON logging, pytest suite, Ruff, uv and a multi-stage Docker image.",
+  "topics": ["fastapi", "fastapi-template", "fastapi-boilerplate", "python", "rest-api", "sqlalchemy", "alembic", "pydantic", "jwt-authentication", "docker", "postgresql", "uv", "pytest", "backend", "starter-template"],
+  "pages": false
+}
